@@ -1,4 +1,4 @@
-!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
@@ -39,6 +39,7 @@
 
     a { color: inherit; text-decoration: none; }
     button { font-family: inherit; cursor: pointer; border: none; outline: none; }
+    button:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important; }
 
     /* Top Announcement Bar */
     .top-banner {
@@ -425,12 +426,23 @@
       border-color: var(--lime);
     }
 
-    /* Game Grid (6 Exclusive Titles) */
+    /* Game Grid */
     .game-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
       gap: 26px;
       margin-bottom: 56px;
+    }
+    .grid-status-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--bg-panel);
+      border: 1px dashed var(--border-line);
+      border-radius: 16px;
+      color: var(--text-muted);
+      font-size: 16px;
+      font-weight: 700;
     }
     .game-card {
       background: var(--bg-card);
@@ -451,6 +463,7 @@
       height: 360px;
       background: #081020;
       overflow: hidden;
+      cursor: pointer;
     }
     .card-thumb img {
       width: 100%;
@@ -468,6 +481,7 @@
       left: 12px;
       display: flex;
       gap: 6px;
+      flex-wrap: wrap;
     }
     .p-badge {
       padding: 4px 9px;
@@ -475,8 +489,10 @@
       font-size: 11px;
       font-weight: 800;
       letter-spacing: 0.4px;
+      background: #00439C;
+      color: #fff;
+      border: 1px solid #3B82F6;
     }
-    .p-PS5 { background: #00439C; color: #fff; border: 1px solid #3B82F6; }
     .p-XBOX { background: #107C10; color: #fff; border: 1px solid var(--lime); }
 
     .instant-tag {
@@ -489,6 +505,18 @@
       font-size: 11px;
       font-weight: 800;
       padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .soldout-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(127, 29, 29, 0.95);
+      border: 1px solid #EF4444;
+      color: #FCA5A5;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 4px 10px;
       border-radius: 6px;
     }
 
@@ -509,6 +537,10 @@
       font-size: 20px;
       font-weight: 800;
       margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .card-title:hover {
+      color: var(--lime);
     }
     .card-meta {
       font-size: 12px;
@@ -521,6 +553,7 @@
       justify-content: space-between;
       padding-top: 14px;
       border-top: 1px solid rgba(255, 255, 255, 0.08);
+      gap: 8px;
     }
     .price-box .price {
       font-size: 20px;
@@ -602,10 +635,12 @@
       border: 1px solid var(--azure);
       border-radius: 18px;
       width: 100%;
-      max-width: 480px;
+      max-width: 520px;
       padding: 28px;
       box-shadow: 0 24px 60px rgba(0,0,0,0.75);
       position: relative;
+      max-height: 92vh;
+      overflow-y: auto;
     }
     .modal-close {
       position: absolute;
@@ -614,6 +649,26 @@
       background: transparent;
       color: var(--text-muted);
       font-size: 22px;
+    }
+    .auth-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid var(--border-line);
+      padding-bottom: 10px;
+    }
+    .auth-tab {
+      flex: 1;
+      padding: 9px;
+      border-radius: 8px;
+      background: var(--bg-deep);
+      color: var(--text-muted);
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .auth-tab.active {
+      background: var(--azure);
+      color: #fff;
     }
     .form-group {
       margin-bottom: 14px;
@@ -634,6 +689,27 @@
       color: #fff;
       font-size: 14px;
     }
+    .form-group input[readonly] {
+      opacity: 0.72;
+      cursor: not-allowed;
+      border-style: dashed;
+    }
+    .form-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+    .auth-error {
+      background: rgba(239, 68, 68, 0.14);
+      border: 1px solid #EF4444;
+      color: #FCA5A5;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      border-radius: 8px;
+      margin-bottom: 14px;
+      display: none;
+    }
     .summary-row {
       display: flex;
       justify-content: space-between;
@@ -649,6 +725,48 @@
       border-top: 1px solid var(--border-line);
       padding-top: 12px;
       margin-top: 12px;
+    }
+
+    /* Order History Card in MyPage */
+    .order-card {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .order-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .order-status-badge {
+      background: rgba(163, 255, 18, 0.15);
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 800;
+    }
+    .order-items-list {
+      font-size: 13px;
+      color: #CBD5E1;
+      padding-left: 14px;
+      margin: 6px 0;
+    }
+
+    /* Product Detail Modal Content */
+    .detail-thumb {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: 12px;
+      border: 1px solid var(--border-line);
+      margin-bottom: 16px;
     }
 
     /* Toast */
@@ -703,25 +821,30 @@
       </a>
 
       <nav class="nav-links">
-        <a href="#store">엄선 타이틀 (6)</a>
+        <a href="#store">엄선 타이틀 (<span id="storeCountNav">0</span>)</a>
         <a href="#membership">등급 & 포인트</a>
         <a href="#library">내 라이브러리 (<span id="libCountNav">1</span>)</a>
+        <a href="#mypage" onclick="event.preventDefault(); openMyPageModal();">마이페이지</a>
       </nav>
 
       <div class="user-controls">
-        <div class="member-pill" id="memberStatusBox">
-          <span class="tier-badge tier-GOLD" id="navTierBadge">GOLD</span>
-          <strong id="navUserName">게이머_박상현</strong>
+        <div class="member-pill" id="memberStatusBox" style="display: none;">
+          <span class="tier-badge tier-BRONZE" id="navTierBadge">BRONZE</span>
+          <strong id="navUserName">게이머</strong>
           <span>|</span>
-          <span class="point-tag"><span id="navPoints">12,500</span> P</span>
+          <span class="point-tag"><span id="navPoints">3,000</span> P</span>
         </div>
-        <button class="btn btn-outline" onclick="openAuthModal()">회원가입 / 로그인</button>
+
+        <div id="authMenuArea" style="display: flex; align-items: center; gap: 8px;">
+          <button class="btn btn-outline" onclick="openAuthModal('login')">로그인 · 회원가입</button>
+        </div>
+
         <button class="btn btn-lime" onclick="openCartModal()">장바구니 (<span id="cartCount">0</span>)</button>
       </div>
     </div>
   </header>
 
-  <!-- Hero Slider (5 Featured Games from Uploaded Lineup) -->
+  <!-- Hero Slider -->
   <section class="hero-section">
     <div class="hero-slider" id="heroSlider">
       <div class="slide active">
@@ -806,15 +929,15 @@
       <div class="section-head">
         <div>
           <h2>멤버십 등급별 포인트 적립 혜택</h2>
-          <p class="section-sub">누적 구매 금액에 따라 등급이 자동 승급되며, 결제 시 최대 10% 포인트가 즉시 적립됩니다.</p>
+          <p class="section-sub">신규 가입 시 3,000P가 지급되며, 누적 구매 금액에 따라 최대 10% 포인트가 적립됩니다.</p>
         </div>
-        <button class="btn btn-outline" onclick="openAuthModal()">내 등급 변경 / 신규 가입</button>
+        <button class="btn btn-outline" onclick="openMyPageModal()">내 멤버십 / 주문 내역</button>
       </div>
 
       <div class="tier-grid" id="tierGrid"></div>
     </section>
 
-    <!-- Game Catalog (Only the 6 Selected Titles) -->
+    <!-- Game Catalog (Supabase shop_products 연동) -->
     <section id="store">
       <div class="section-head">
         <div>
@@ -824,15 +947,18 @@
       </div>
 
       <div class="filter-bar">
-        <div class="platform-tabs">
-          <button class="tab-btn active" onclick="filterGames('ALL', this)">전체 게임 (6)</button>
-          <button class="tab-btn" onclick="filterGames('PS5', this)">PlayStation 5</button>
-          <button class="tab-btn" onclick="filterGames('XBOX', this)">Xbox Series X|S</button>
+        <div class="platform-tabs" id="categoryTabs">
+          <button class="tab-btn active" onclick="filterByCategory('ALL', this)">전체 상품</button>
+          <button class="tab-btn" onclick="filterByCategory('PlayStation 5', this)">PlayStation 5</button>
+          <button class="tab-btn" onclick="filterByCategory('Xbox Series X|S', this)">Xbox Series X|S</button>
+          <button class="tab-btn" onclick="filterByCategory('PS5 & Xbox', this)">PS5 & Xbox</button>
         </div>
-        <input type="text" class="search-box" id="searchInput" placeholder="게임 타이틀, 장르 검색..." oninput="renderGames()" />
+        <input type="text" class="search-box" id="searchInput" placeholder="게임 타이틀 검색..." oninput="handleSearchInput()" />
       </div>
 
-      <div class="game-grid" id="gameGrid"></div>
+      <div class="game-grid" id="gameGrid">
+        <div class="grid-status-msg">불러오는 중</div>
+      </div>
     </section>
 
     <!-- Instant Download Vault -->
@@ -847,87 +973,170 @@
     </section>
   </main>
 
-  <!-- Auth / Membership Registration Modal -->
-  <div class="modal-backdrop" id="authModal">
+  <!-- 상품 상세 모달 (id 로 단건 조회) -->
+  <div class="modal-backdrop" id="productDetailModal">
     <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
-      <h3 style="font-size: 22px; margin-bottom: 6px;">AZURENEX 멤버십 가입 / 전환</h3>
-      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">신규 가입 시 웰컴 5,000 포인트가 즉시 지급됩니다.</p>
-
-      <div class="form-group">
-        <label>게이머 닉네임</label>
-        <input type="text" id="inputNickname" placeholder="예: 박상현_PS5" />
+      <button class="modal-close" onclick="closeModal('productDetailModal')">✕</button>
+      <div id="productDetailBody">
+        <p style="text-align:center; color:var(--text-muted); padding:24px 0;">불러오는 중</p>
       </div>
-      <div class="form-group">
-        <label>이메일 (디지털 코드 수신용)</label>
-        <input type="email" id="inputEmail" placeholder="gamer@azurenex.kr" />
-      </div>
-      <div class="form-group">
-        <label>주력 콘솔 플랫폼</label>
-        <select id="inputConsole">
-          <option value="PS5 & Xbox 듀얼 유저">PS5 & Xbox Series X|S 듀얼 유저</option>
-          <option value="PlayStation 5">PlayStation 5</option>
-          <option value="Xbox Series X|S">Xbox Series X|S</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>멤버십 등급 체험 선택</label>
-        <select id="inputTier">
-          <option value="BRONZE">BRONZE (기본 2% 포인트 적립)</option>
-          <option value="SILVER">SILVER (누적 15만원 이상 • 4% 적립)</option>
-          <option value="GOLD" selected>GOLD (누적 40만원 이상 • 7% 적립)</option>
-          <option value="VIP">VIP (누적 80만원 이상 • 10% 적립)</option>
-        </select>
-      </div>
-      <button class="btn btn-lime" style="width: 100%; padding: 12px; font-size: 15px;" onclick="registerMember()">가입 완료 & 5,000P 받기</button>
     </div>
   </div>
 
-  <!-- Cart & Instant Checkout Modal -->
+  <!-- 로그인 / 회원가입 모달 -->
+  <div class="modal-backdrop" id="authModal">
+    <div class="modal-box">
+      <button class="modal-close" onclick="closeModal('authModal')">✕</button>
+
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" id="tabLoginBtn" onclick="switchAuthTab('login')">로그인</button>
+        <button type="button" class="auth-tab" id="tabSignupBtn" onclick="switchAuthTab('signup')">회원가입</button>
+      </div>
+
+      <div class="auth-error" id="authErrorBox"></div>
+
+      <!-- 로그인 폼 -->
+      <form id="loginForm" onsubmit="handleLogin(event)">
+        <h3 style="font-size: 20px; margin-bottom: 6px;">AZURENEX 계정 로그인</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">가입하신 이메일과 비밀번호를 입력해 주세요.</p>
+
+        <div class="form-group">
+          <label for="loginEmail">이메일</label>
+          <input type="email" id="loginEmail" required placeholder="gamer@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">비밀번호</label>
+          <input type="password" id="loginPassword" required placeholder="비밀번호를 입력하세요" />
+        </div>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-lime" style="width: 100%; padding: 12px; font-size: 15px;">로그인</button>
+      </form>
+
+      <!-- 회원가입 폼 -->
+      <form id="signupForm" style="display: none;" onsubmit="handleSignUp(event)">
+        <h3 style="font-size: 20px; margin-bottom: 6px;">AZURENEX 신규 회원가입</h3>
+        <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">가입 즉시 WELCOME(BRONZE) 등급과 3,000 포인트가 지급됩니다.</p>
+
+        <div class="form-group">
+          <label for="signupEmail">이메일</label>
+          <input type="email" id="signupEmail" required placeholder="gamer@example.com" />
+        </div>
+        <div class="form-group">
+          <label for="signupPassword">비밀번호</label>
+          <input type="password" id="signupPassword" required minlength="6" placeholder="비밀번호 6자 이상 입력" />
+          <div class="form-hint">※ 비밀번호는 6자 이상으로 입력해 주세요.</div>
+        </div>
+        <div class="form-group">
+          <label for="signupName">이름 (닉네임)</label>
+          <input type="text" id="signupName" required placeholder="예: 박상현" />
+        </div>
+        <div class="form-group">
+          <label for="signupPhone">연락처</label>
+          <input type="tel" id="signupPhone" required placeholder="예: 010-1234-5678" />
+        </div>
+        <button type="submit" id="signupSubmitBtn" class="btn btn-lime" style="width: 100%; padding: 12px; font-size: 15px;">회원가입 완료 & 3,000P 받기</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 마이페이지 & 내 주문 내역 모달 -->
+  <div class="modal-backdrop" id="myPageModal">
+    <div class="modal-box" style="max-width: 580px;">
+      <button class="modal-close" onclick="closeModal('myPageModal')">✕</button>
+      <h3 style="font-size: 22px; margin-bottom: 6px;">마이페이지</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">회원 정보 수정 및 최근 주문 내역을 확인할 수 있습니다.</p>
+
+      <form id="myPageForm" onsubmit="updateMyProfile(event)" style="margin-bottom: 24px; padding-bottom: 20px; border-bottom: 1px solid var(--border-line);">
+        <div class="form-group">
+          <label>이메일 (변경 불가)</label>
+          <input type="email" id="mpEmail" readonly />
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+          <div class="form-group">
+            <label>멤버십 등급</label>
+            <input type="text" id="mpGrade" readonly />
+          </div>
+          <div class="form-group">
+            <label>보유 포인트</label>
+            <input type="text" id="mpPoints" readonly />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="mpName">이름</label>
+          <input type="text" id="mpName" required placeholder="이름을 입력하세요" />
+        </div>
+        <div class="form-group">
+          <label for="mpPhone">연락처</label>
+          <input type="tel" id="mpPhone" placeholder="연락처를 입력하세요" />
+        </div>
+        <button type="submit" id="mpSaveBtn" class="btn btn-lime" style="width: 100%; padding: 12px; font-size: 15px;">회원 정보 저장</button>
+      </form>
+
+      <div>
+        <h4 style="font-size: 17px; font-weight: 800; margin-bottom: 12px;">📦 내 주문 내역 (최신순)</h4>
+        <div id="myOrdersList">
+          <p style="color: var(--text-muted); font-size: 13px;">불러오는 중</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 장바구니 & 체험 결제 모달 (카드 번호 등 결제 정보 입력 없음) -->
   <div class="modal-backdrop" id="cartModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('cartModal')">✕</button>
-      <h3 style="font-size: 22px; margin-bottom: 14px;">장바구니 & 즉시 결제</h3>
+      <h3 style="font-size: 22px; margin-bottom: 6px;">장바구니 & 체험 결제</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 14px;">실제 결제가 이루어지지 않는 체험 주문입니다.</p>
 
-      <div id="cartItemsContainer" style="max-height: 220px; overflow-y: auto; margin-bottom: 14px;"></div>
+      <div class="auth-error" id="checkoutErrorBox"></div>
 
-      <div class="form-group">
-        <label>보유 포인트 사용 (보유: <span id="modalAvailPoints" style="color:var(--lime);">0</span> P)</label>
-        <div style="display:flex; gap:8px;">
-          <input type="number" id="usePointsInput" value="0" min="0" step="100" oninput="updateCheckoutSummary()" />
-          <button class="btn btn-outline" type="button" onclick="useAllPoints()">전액 사용</button>
-        </div>
-      </div>
-
-      <div class="form-group">
-        <label>결제 수단</label>
-        <select id="paymentMethod">
-          <option value="AZURENEX 간편카드결제">AZURENEX 원클릭 카드결제</option>
-          <option value="카카오페이 / 토스페이">카카오페이 / 토스페이 즉시승인</option>
-          <option value="PSN / Xbox 월렛 연동">PSN / Xbox 월렛 통합결제</option>
-        </select>
-      </div>
+      <div id="cartItemsContainer" style="max-height: 240px; overflow-y: auto; margin-bottom: 14px;"></div>
 
       <div class="summary-row">
         <span>상품 합계</span>
         <span id="sumSubtotal">₩0</span>
       </div>
       <div class="summary-row">
-        <span>포인트 할인</span>
-        <span id="sumDiscount" style="color: var(--lime);">-₩0</span>
-      </div>
-      <div class="summary-row">
-        <span>예상 적립 포인트 (<span id="sumTierLabel">GOLD 7%</span>)</span>
-        <span id="sumEarnPoints" style="color: #60A5FA;">+0 P</span>
+        <span>적립 예정 포인트 (<span id="sumTierLabel">BRONZE 2%</span>)</span>
+        <span id="sumEarnPoints" style="color: #60A5FA; font-weight: 800;">적립 예정 0P</span>
       </div>
       <div class="summary-total">
-        <span>최종 결제 금액</span>
+        <span>최종 주문 합계</span>
         <span id="sumFinal">₩0</span>
       </div>
 
-      <button class="btn btn-lime" style="width: 100%; padding: 13px; font-size: 15px; margin-top: 16px;" onclick="processCheckout()">
-        ⚡ 결제 확정 및 즉시 다운로드 잠금해제
+      <button type="button" id="checkoutSubmitBtn" class="btn btn-lime" style="width: 100%; padding: 13px; font-size: 15px; margin-top: 16px;" onclick="processCheckout()">
+        ⚡ 체험 결제하기 (주문 저장)
       </button>
+    </div>
+  </div>
+
+  <!-- 주문 완료 모달 -->
+  <div class="modal-backdrop" id="orderCompleteModal">
+    <div class="modal-box" style="text-align: center;">
+      <button class="modal-close" onclick="closeModal('orderCompleteModal')">✕</button>
+      <div style="width: 56px; height: 56px; border-radius: 50%; background: rgba(163, 255, 18, 0.16); border: 2px solid var(--lime); color: var(--lime); font-size: 28px; display: grid; place-items: center; margin: 0 auto 14px;">✓</div>
+      <h3 style="font-size: 23px; font-weight: 800; margin-bottom: 6px;">체험 주문이 완료되었습니다!</h3>
+      <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 18px;">주문 정보가 데이터베이스에 안전하게 저장되었습니다.</p>
+
+      <div style="background: var(--bg-deep); border: 1px solid var(--border-line); border-radius: 12px; padding: 16px; text-align: left; margin-bottom: 18px;">
+        <div class="summary-row" style="margin: 0 0 8px;">
+          <span style="color: var(--text-muted);">주문 번호</span>
+          <strong id="doneOrderId" style="color: #fff; font-size: 16px;">#-</strong>
+        </div>
+        <div class="summary-row" style="margin: 0 0 8px;">
+          <span style="color: var(--text-muted);">주문 합계</span>
+          <strong id="doneOrderTotal" style="color: var(--lime); font-size: 18px;">₩0</strong>
+        </div>
+        <div class="summary-row" style="margin: 0;">
+          <span style="color: var(--text-muted);">혜택 안내</span>
+          <span id="doneOrderEarn" style="color: #60A5FA; font-weight: 700;">적립 예정 0P</span>
+        </div>
+      </div>
+
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-outline" style="flex: 1; padding: 12px;" onclick="closeModal('orderCompleteModal')">쇼핑 계속하기</button>
+        <button class="btn btn-lime" style="flex: 1; padding: 12px;" onclick="closeModal('orderCompleteModal'); openMyPageModal();">내 주문 내역 보기</button>
+      </div>
     </div>
   </div>
 
