@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AZURENEX ADMIN | 관리자 대시보드</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nanum+Gothic:wght@400;700;800&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --azure: #007FFF;
+      --azure-dark: #0059B3;
+      --azure-glow: rgba(0, 127, 255, 0.35);
+      --lime: #A3FF12;
+      --lime-dark: #7ACC00;
+      --lime-glow: rgba(163, 255, 18, 0.35);
+      --bg-deep: #070D19;
+      --bg-panel: #0E172A;
+      --bg-card: #13203B;
+      --border-line: rgba(0, 127, 255, 0.28);
+      --text-main: #F1F6FF;
+      --text-muted: #94A8C7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nanum Gothic', sans-serif;
+      background-color: var(--bg-deep);
+      color: var(--text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select { font-family: inherit; }
+    button { cursor: pointer; border: none; outline: none; }
+    button:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 13, 25, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-line);
+    }
+    .nav-container {
+      max-width: 1360px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Orbitron', sans-serif;
+      font-size: 22px;
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: #fff;
+    }
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--azure), var(--lime));
+      display: grid;
+      place-items: center;
+      color: #070D19;
+      font-weight: 900;
+      font-size: 18px;
+    }
+    .brand em {
+      font-style: normal;
+      color: var(--lime);
+    }
+    .admin-pill {
+      background: rgba(163, 255, 18, 0.14);
+      border: 1px solid var(--lime);
+      color: var(--lime);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .nav-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      font-weight: 800;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+    .btn-azure {
+      background: var(--azure);
+      color: #fff;
+      box-shadow: 0 4px 12px var(--azure-glow);
+    }
+    .btn-azure:hover {
+      background: #1A8CFF;
+    }
+    .btn-lime {
+      background: var(--lime);
+      color: #070D19;
+      box-shadow: 0 4px 12px var(--lime-glow);
+    }
+    .btn-lime:hover {
+      background: #B5FF3D;
+    }
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-line);
+      color: var(--text-main);
+    }
+    .btn-outline:hover {
+      border-color: var(--lime);
+      color: var(--lime);
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1360px;
+      margin: 28px auto 72px;
+      padding: 0 24px;
+    }
+
+    /* Summary Cards */
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+      margin-bottom: 36px;
+    }
+    .stat-card {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: 16px;
+      padding: 22px 24px;
+      position: relative;
+      overflow: hidden;
+    }
+    .stat-card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 4px;
+      height: 100%;
+      background: linear-gradient(180deg, var(--lime), var(--azure));
+    }
+    .stat-label {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+    .stat-value {
+      font-family: 'Orbitron', 'Nanum Gothic', sans-serif;
+      font-size: 28px;
+      font-weight: 900;
+      color: #fff;
+    }
+    .stat-value.accent {
+      color: var(--lime);
+    }
+
+    /* Panel Section */
+    .panel-box {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 36px;
+    }
+    .panel-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .panel-head h2 {
+      font-size: 21px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .panel-head h2::before {
+      content: "";
+      width: 5px;
+      height: 22px;
+      border-radius: 4px;
+      background: linear-gradient(180deg, var(--lime), var(--azure));
+    }
+
+    .filter-controls {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .control-input, .control-select {
+      background: var(--bg-deep);
+      border: 1px solid var(--border-line);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #fff;
+      font-size: 13px;
+    }
+    .control-input:focus, .control-select:focus {
+      outline: none;
+      border-color: var(--lime);
+    }
+
+    /* Table Wrapper: 화면보다 넓으면 표 안에서만 좌우 스크롤 */
+    .table-scroll-wrap {
+      width: 100%;
+      overflow-x: auto;
+      border: 1px solid var(--border-line);
+      border-radius: 12px;
+      background: var(--bg-deep);
+    }
+    table {
+      width: 100%;
+      min-width: 920px;
+      border-collapse: collapse;
+      text-align: left;
+      font-size: 13px;
+    }
+    thead {
+      background: #0B1528;
+      border-bottom: 1px solid var(--border-line);
+    }
+    th {
+      padding: 13px 14px;
+      font-weight: 800;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+      white-space: nowrap;
+    }
+    tbody tr:hover {
+      background: rgba(0, 127, 255, 0.08);
+    }
+
+    .tbl-select, .tbl-input {
+      background: var(--bg-panel);
+      border: 1px solid var(--border-line);
+      color: #fff;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 13px;
+    }
+    .tbl-input {
+      width: 105px;
+      text-align: right;
+    }
+    .tbl-select:focus, .tbl-input:focus {
+      outline: none;
+      border-color: var(--lime);
+    }
+
+    .role-admin-tag {
+      color: var(--lime);
+      font-weight: 800;
+    }
+
+    .order-items-cell {
+      white-space: normal;
+      min-width: 220px;
+      color: #CBD5E1;
+      font-size: 12px;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--bg-panel);
+      border-left: 4px solid var(--lime);
+      color: #fff;
+      padding: 14px 20px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.6);
+      font-size: 14px;
+      font-weight: 700;
+      transform: translateY(120%);
+      transition: transform 0.3s ease;
+      z-index: 1200;
+    }
+    .toast.show {
+      transform: translateY(0);
+    }
+
+    /* Auth Guard Loading Screen */
+    #guardOverlay {
+      position: fixed;
+      inset: 0;
+      background: var(--bg-deep);
+      display: grid;
+      place-items: center;
+      z-index: 2000;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--lime);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="guardOverlay">관리자 권한을 확인하는 중입니다...</div>
+
+  <header>
+    <div class="nav-container">
+      <div style="display: flex; align-items: center; gap: 8px;">
+        <a href="index.html" class="brand">
+          <div class="brand-badge">A</div>
+          AZURE<em>NEX</em>
+        </a>
+        <span class="admin-pill">ADMIN CONSOLE</span>
+      </div>
+
+      <div class="nav-right">
+        <span id="adminUserLabel" style="font-size: 13px; color: var(--text-muted); font-weight: 700;"></span>
+        <a href="index.html" class="btn btn-outline">← 쇼핑몰로 돌아가기</a>
+        <button type="button" class="btn btn-azure" onclick="reloadAllAdminData()">새로고침</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ⑤ 상단 요약 숫자 세 가지: 회원 수, 주문 건수, 주문 합계 -->
+    <section class="summary-grid">
+      <div class="stat-card">
+        <div class="stat-label">전체 회원 수</div>
+        <div class="stat-value" id="statMemberCount">0명</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">총 주문 건수</div>
+        <div class="stat-value" id="statOrderCount">0건</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">총 주문 합계</div>
+        <div class="stat-value accent" id="statOrderTotal">₩0</div>
+      </div>
+    </section>
+
+    <!-- ② & ③ 회원 목록 관리 -->
+    <section class="panel-box">
+      <div class="panel-head">
+        <h2>회원 목록 관리 (shop_profiles)</h2>
+        <div class="filter-controls">
+          <input
+            type="text"
+            id="memberNameSearch"
+            class="control-input"
+            placeholder="회원 이름 검색..."
+            oninput="renderMembersTable()"
+          />
+          <select id="memberGradeFilter" class="control-select" onchange="renderMembersTable()">
+            <option value="ALL">전체 등급</option>
+            <option value="WELCOME">WELCOME</option>
+            <option value="SILVER">SILVER</option>
+            <option value="GOLD">GOLD</option>
+            <option value="VIP">VIP</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>이름</th>
+              <th>이메일</th>
+              <th>연락처</th>
+              <th>등급</th>
+              <th>포인트</th>
+              <th>역할</th>
+              <th>가입일</th>
+              <th>관리</th>
+            </tr>
+          </thead>
+          <tbody id="membersTableBody">
+            <tr>
+              <td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">불러오는 중...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ④ 주문 목록 관리 -->
+    <section class="panel-box">
+      <div class="panel-head">
+        <h2>주문 목록 관리 (shop_orders · 최신순)</h2>
+      </div>
+
+      <div class="table-scroll-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>주문 번호</th>
+              <th>주문자 (회원ID)</th>
+              <th>주문 상품</th>
+              <th>주문 합계</th>
+              <th>주문 일시</th>
+              <th>주문 상태</th>
+              <th>상태 저장</th>
+            </tr>
+          </thead>
+          <tbody id="ordersTableBody">
+            <tr>
+              <td colspan="7" style="text-align: center; padding: 28px; color: var(--text-muted);">불러오는 중...</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="db.js"></script>
+  <script>
+    let allMembers = [];
+    let allOrders = [];
+    let memberEmailMap = {};
+
+    const GRADE_OPTIONS = ["WELCOME", "SILVER", "GOLD", "VIP"];
+    const ROLE_OPTIONS = ["member", "admin"];
+    const ORDER_STATUS_OPTIONS = ["결제완료", "배송중", "배송완료", "취소"];
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 3200);
+    }
+
+    function formatDateTime(isoStr) {
+      if (!isoStr) return "-";
+      return new Date(isoStr).toLocaleString("ko-KR", {
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit"
+      });
+    }
+
+    // ① 페이지가 열리면 로그인한 사람의 shop_profiles.role 확인 -> admin 아니면 index.html 로 이동
+    async function verifyAdminAccess() {
+      try {
+        const { data: { session }, error: sessionError } = await db.auth.getSession();
+        if (sessionError || !session || !session.user) {
+          alert("관리자 로그인이 필요합니다.");
+          window.location.replace("index.html");
+          return false;
+        }
+
+        const { data: profile, error: profileError } = await db
+          .from("shop_profiles")
+          .select("id, email, name, role")
+          .eq("id", session.user.id)
+          .maybeSingle();
+
+        if (profileError || !profile || profile.role !== "admin") {
+          alert("관리자 권한이 없습니다. 쇼핑몰 메인으로 이동합니다.");
+          window.location.replace("index.html");
+          return false;
+        }
+
+        document.getElementById("adminUserLabel").textContent = `관리자: ${profile.name || profile.email}`;
+        document.getElementById("guardOverlay").style.display = "none";
+        return true;
+      } catch (err) {
+        window.location.replace("index.html");
+        return false;
+      }
+    }
+
+    // ② 회원 목록 전체 조회
+    async function loadAllMembers() {
+      const { data, error } = await db
+        .from("shop_profiles")
+        .select("id, email, name, phone, grade, points, role, created_at")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        showToast("회원 목록 조회 실패: " + error.message);
+        return;
+      }
+
+      allMembers = data || [];
+      memberEmailMap = {};
+      allMembers.forEach(m => {
+        memberEmailMap[m.id] = `${m.name || "이름없음"} (${m.email || m.id.slice(0, 8)})`;
+      });
+
+      document.getElementById("statMemberCount").textContent = `${allMembers.length.toLocaleString()}명`;
+      renderMembersTable();
+    }
+
+    function renderMembersTable() {
+      const tbody = document.getElementById("membersTableBody");
+      const nameKeyword = document.getElementById("memberNameSearch").value.trim().toLowerCase();
+      const gradeFilter = document.getElementById("memberGradeFilter").value;
+
+      const filtered = allMembers.filter(m => {
+        const matchName = !nameKeyword || (m.name || "").toLowerCase().includes(nameKeyword);
+        const matchGrade = gradeFilter === "ALL" || m.grade === gradeFilter;
+        return matchName && matchGrade;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align: center; padding: 28px; color: var(--text-muted);">조건에 맞는 회원이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map(m => {
+        const currentGrade = GRADE_OPTIONS.includes(m.grade) ? m.grade : "WELCOME";
+        const currentRole = ROLE_OPTIONS.includes(m.role) ? m.role : "member";
+        const pointsVal = Math.max(0, parseInt(m.points ?? 0, 10) || 0);
+
+        return `
+          <tr>
+            <td><strong>${escapeHtml(m.name || "-")}</strong></td>
+            <td>${escapeHtml(m.email || "-")}</td>
+            <td>${escapeHtml(m.phone || "-")}</td>
+            <td>
+              <select id="grade-${m.id}" class="tbl-select">
+                ${GRADE_OPTIONS.map(g => `<option value="${g}" ${currentGrade === g ? "selected" : ""}>${g}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <input
+                type="number"
+                id="points-${m.id}"
+                class="tbl-input"
+                min="0"
+                step="1"
+                value="${pointsVal}"
+              />
+            </td>
+            <td>
+              <select id="role-${m.id}" class="tbl-select ${currentRole === 'admin' ? 'role-admin-tag' : ''}">
+                ${ROLE_OPTIONS.map(r => `<option value="${r}" ${currentRole === r ? "selected" : ""}>${r}</option>`).join("")}
+              </select>
+            </td>
+            <td style="color: var(--text-muted);">${escapeHtml(formatDateTime(m.created_at))}</td>
+            <td>
+              <button type="button" id="saveMemberBtn-${m.id}" class="btn btn-lime" onclick="saveMemberUpdate('${m.id}')">저장</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    // ③ 회원의 등급 · 포인트 · 역할을 shop_admin_update_member RPC 함수로만 수정
+    async function saveMemberUpdate(userId) {
+      const gradeEl = document.getElementById(`grade-${userId}`);
+      const pointsEl = document.getElementById(`points-${userId}`);
+      const roleEl = document.getElementById(`role-${userId}`);
+      const btn = document.getElementById(`saveMemberBtn-${userId}`);
+
+      const p_grade = gradeEl.value;
+      const rawPoints = pointsEl.value.trim();
+      const p_points = Number(rawPoints);
+      const p_role = roleEl.value;
+
+      if (!GRADE_OPTIONS.includes(p_grade)) {
+        showToast("등급은 WELCOME, SILVER, GOLD, VIP 중 하나여야 합니다.");
+        return;
+      }
+      if (!ROLE_OPTIONS.includes(p_role)) {
+        showToast("역할은 member 또는 admin 만 선택할 수 있습니다.");
+        return;
+      }
+      if (rawPoints === "" || !Number.isInteger(p_points) || p_points < 0) {
+        showToast("포인트는 0 이상의 정수만 입력할 수 있습니다.");
+        pointsEl.focus();
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = "저장 중...";
+
+      const { error } = await db.rpc("shop_admin_update_member", {
+        p_user_id: userId,
+        p_grade,
+        p_points,
+        p_role
+      });
+
+      btn.disabled = false;
+      btn.textContent = "저장";
+
+      if (error) {
+        showToast("회원 수정 실패: " + error.message);
+        return;
+      }
+
+      showToast("회원 등급 · 포인트 · 역할이 저장되었습니다.");
+      await loadAllMembers();
+    }
+
+    // ④ 주문 목록 최신순 조회
+    async function loadAllOrders() {
+      const { data, error } = await db
+        .from("shop_orders")
+        .select(`
+          id,
+          user_id,
+          total,
+          status,
+          created_at,
+          shop_order_items (
+            qty,
+            unit_price,
+            shop_products ( name )
+          )
+        `)
+        .order("created_at", { ascending: false })
+        .order("id", { ascending: false });
+
+      if (error) {
+        showToast("주문 목록 조회 실패: " + error.message);
+        return;
+      }
+
+      allOrders = data || [];
+
+      // ⑤ 주문 건수 및 주문 합계 요약 업데이트
+      const totalSum = allOrders.reduce((acc, o) => acc + Number(o.total || 0), 0);
+      document.getElementById("statOrderCount").textContent = `${allOrders.length.toLocaleString()}건`;
+      document.getElementById("statOrderTotal").textContent = `₩${totalSum.toLocaleString()}`;
+
+      renderOrdersTable();
+    }
+
+    function renderOrdersTable() {
+      const tbody = document.getElementById("ordersTableBody");
+
+      if (allOrders.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 28px; color: var(--text-muted);">등록된 주문이 없습니다.</td></tr>`;
+        return;
+      }
+
+      tbody.innerHTML = allOrders.map(order => {
+        const buyerLabel = memberEmailMap[order.user_id] || order.user_id;
+        const items = order.shop_order_items || [];
+        const itemsSummary = items.length > 0
+          ? items.map(it => `${escapeHtml(it.shop_products?.name || "상품")} × ${it.qty}개`).join(", ")
+          : "-";
+
+        const currentStatus = order.status || "결제완료";
+        const hasCurrentInOptions = ORDER_STATUS_OPTIONS.includes(currentStatus);
+
+        return `
+          <tr>
+            <td><strong>#${order.id}</strong></td>
+            <td>${escapeHtml(buyerLabel)}</td>
+            <td class="order-items-cell">${itemsSummary}</td>
+            <td style="font-weight: 800; color: var(--lime);">₩${Number(order.total || 0).toLocaleString()}</td>
+            <td style="color: var(--text-muted);">${escapeHtml(formatDateTime(order.created_at))}</td>
+            <td>
+              <select id="orderStatus-${order.id}" class="tbl-select">
+                ${!hasCurrentInOptions ? `<option value="${escapeHtml(currentStatus)}" selected>${escapeHtml(currentStatus)}</option>` : ""}
+                ${ORDER_STATUS_OPTIONS.map(st => `<option value="${st}" ${currentStatus === st ? "selected" : ""}>${st}</option>`).join("")}
+              </select>
+            </td>
+            <td>
+              <button type="button" id="saveOrderBtn-${order.id}" class="btn btn-azure" onclick="saveOrderStatus(${order.id})">변경</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    async function saveOrderStatus(orderId) {
+      const selectEl = document.getElementById(`orderStatus-${orderId}`);
+      const btn = document.getElementById(`saveOrderBtn-${orderId}`);
+      const newStatus = selectEl.value;
+
+      btn.disabled = true;
+      btn.textContent = "변경 중...";
+
+      const { error } = await db
+        .from("shop_orders")
+        .update({ status: newStatus })
+        .eq("id", orderId);
+
+      btn.disabled = false;
+      btn.textContent = "변경";
+
+      if (error) {
+        showToast("주문 상태 변경 실패: " + error.message);
+        return;
+      }
+
+      showToast(`주문 #${orderId} 상태가 '${newStatus}'(으)로 변경되었습니다.`);
+      await loadAllOrders();
+    }
+
+    async function reloadAllAdminData() {
+      await loadAllMembers();
+      await loadAllOrders();
+      showToast("최신 데이터를 불러왔습니다.");
+    }
+
+    document.addEventListener("DOMContentLoaded", async () => {
+      const ok = await verifyAdminAccess();
+      if (!ok) return;
+      await loadAllMembers();
+      await loadAllOrders();
+    });
+  </script>
+</body>
+</html>
